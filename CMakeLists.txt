@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
 project(torch_cpp CXX)
 
-set(TORCH_URL       https://download.pytorch.org/libtorch/cu126/libtorch-cxx11-abi-shared-with-deps-2.7.1%2Bcu126.zip)
-set(TORCH_URL_MD5   f3f9bdc2fcaada6e224b0c2efb50d29e)
+set(TORCH_URL       https://download.pytorch.org/libtorch/cu128/libtorch-shared-with-deps-2.9.1%2Bcu128.zip)
+set(TORCH_URL_MD5   090a391fd1a2047036455800d60de016)
 
 include(ExternalProject)
 ExternalProject_Add(torch_archive
