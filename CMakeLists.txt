@@ -9,6 +9,7 @@ ExternalProject_Add(torch_archive
   URL               ${TORCH_URL}
   URL_MD5           ${TORCH_URL_MD5}
   PREFIX            torch_archive
+  DOWNLOAD_EXTRACT_TIMESTAMP False
   CONFIGURE_COMMAND ""
   BUILD_COMMAND     ""
   INSTALL_COMMAND   ""
