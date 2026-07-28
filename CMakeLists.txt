@@ -20,6 +20,23 @@ ExternalProject_Get_Property(torch_archive SOURCE_DIR)
 set(TORCH_PATH ${SOURCE_DIR})
 
 
+# https://github.com/ros2/rosidl_buffer_backends/blob/main/libtorch_vendor/CMakeLists.txt
+install(CODE "
+file(GLOB _torch_libs
+    \"${TORCH_PATH}/lib/*.so\"
+    \"${TORCH_PATH}/lib/*.so.*\"
+)
+foreach(_lt IN LISTS _torch_libs)
+    if(EXISTS \"\${_lt}\" AND NOT IS_SYMLINK \"\${_lt}\")
+        message(STATUS \"Stripping unneeded symbols from \${_lt}\")
+        execute_process(
+            COMMAND strip --strip-unneeded \"\${_lt}\"
+            OUTPUT_QUIET ERROR_QUIET
+        )
+    endif()
+endforeach()
+")
+
 # manually install header, libraries and config files
 
 install(DIRECTORY ${TORCH_PATH}/include/
